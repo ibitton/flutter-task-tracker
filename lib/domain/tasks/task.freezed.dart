@@ -14,7 +14,9 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$Task {
+  @Assert('id.isNotEmpty', 'ID must not be empty')
   String get id;
+  @Assert('title.isNotEmpty', 'Title must not be empty')
   String get title;
   String? get description;
   DateTime get createdAt;
@@ -73,8 +75,8 @@ abstract mixin class $TaskCopyWith<$Res> {
       _$TaskCopyWithImpl;
   @useResult
   $Res call(
-      {String id,
-      String title,
+      {@Assert('id.isNotEmpty', 'ID must not be empty') String id,
+      @Assert('title.isNotEmpty', 'Title must not be empty') String title,
       String? description,
       DateTime createdAt,
       DateTime? activeFrom,
@@ -235,8 +237,8 @@ extension TaskPatterns on Task {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
     TResult Function(
-            String id,
-            String title,
+            @Assert('id.isNotEmpty', 'ID must not be empty') String id,
+            @Assert('title.isNotEmpty', 'Title must not be empty') String title,
             String? description,
             DateTime createdAt,
             DateTime? activeFrom,
@@ -279,8 +281,8 @@ extension TaskPatterns on Task {
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
     TResult Function(
-            String id,
-            String title,
+            @Assert('id.isNotEmpty', 'ID must not be empty') String id,
+            @Assert('title.isNotEmpty', 'Title must not be empty') String title,
             String? description,
             DateTime createdAt,
             DateTime? activeFrom,
@@ -321,8 +323,8 @@ extension TaskPatterns on Task {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
     TResult? Function(
-            String id,
-            String title,
+            @Assert('id.isNotEmpty', 'ID must not be empty') String id,
+            @Assert('title.isNotEmpty', 'Title must not be empty') String title,
             String? description,
             DateTime createdAt,
             DateTime? activeFrom,
@@ -351,9 +353,10 @@ extension TaskPatterns on Task {
 
 /// @nodoc
 
-class _Task implements Task {
+class _Task extends Task {
   const _Task(
-      {required this.id,
+      {@Assert('id.isNotEmpty', 'ID must not be empty') required this.id,
+      @Assert('title.isNotEmpty', 'Title must not be empty')
       required this.title,
       this.description,
       required this.createdAt,
@@ -361,11 +364,14 @@ class _Task implements Task {
       this.dueAt,
       this.completedAt,
       final List<String> tags = const []})
-      : _tags = tags;
+      : _tags = tags,
+        super._();
 
   @override
+  @Assert('id.isNotEmpty', 'ID must not be empty')
   final String id;
   @override
+  @Assert('title.isNotEmpty', 'Title must not be empty')
   final String title;
   @override
   final String? description;
@@ -438,8 +444,8 @@ abstract mixin class _$TaskCopyWith<$Res> implements $TaskCopyWith<$Res> {
   @override
   @useResult
   $Res call(
-      {String id,
-      String title,
+      {@Assert('id.isNotEmpty', 'ID must not be empty') String id,
+      @Assert('title.isNotEmpty', 'Title must not be empty') String title,
       String? description,
       DateTime createdAt,
       DateTime? activeFrom,
