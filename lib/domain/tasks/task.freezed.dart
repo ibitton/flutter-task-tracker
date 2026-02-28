@@ -158,14 +158,14 @@ extension TaskPatterns on Task {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_Task value)? $default, {
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Task value)? internal,
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
-      case _Task() when $default != null:
-        return $default(_that);
+      case _Task() when internal != null:
+        return internal(_that);
       case _:
         return orElse();
     }
@@ -185,13 +185,13 @@ extension TaskPatterns on Task {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_Task value) $default,
-  ) {
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Task value) internal,
+  }) {
     final _that = this;
     switch (_that) {
       case _Task():
-        return $default(_that);
+        return internal(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -210,13 +210,13 @@ extension TaskPatterns on Task {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_Task value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Task value)? internal,
+  }) {
     final _that = this;
     switch (_that) {
-      case _Task() when $default != null:
-        return $default(_that);
+      case _Task() when internal != null:
+        return internal(_that);
       case _:
         return null;
     }
@@ -235,7 +235,7 @@ extension TaskPatterns on Task {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
+  TResult maybeWhen<TResult extends Object?>({
     TResult Function(
             @Assert('id.isNotEmpty', 'ID must not be empty') String id,
             @Assert('title.isNotEmpty', 'Title must not be empty') String title,
@@ -245,13 +245,13 @@ extension TaskPatterns on Task {
             DateTime? dueAt,
             DateTime? completedAt,
             List<String> tags)?
-        $default, {
+        internal,
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
-      case _Task() when $default != null:
-        return $default(
+      case _Task() when internal != null:
+        return internal(
             _that.id,
             _that.title,
             _that.description,
@@ -279,8 +279,8 @@ extension TaskPatterns on Task {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
+  TResult when<TResult extends Object?>({
+    required TResult Function(
             @Assert('id.isNotEmpty', 'ID must not be empty') String id,
             @Assert('title.isNotEmpty', 'Title must not be empty') String title,
             String? description,
@@ -289,12 +289,12 @@ extension TaskPatterns on Task {
             DateTime? dueAt,
             DateTime? completedAt,
             List<String> tags)
-        $default,
-  ) {
+        internal,
+  }) {
     final _that = this;
     switch (_that) {
       case _Task():
-        return $default(
+        return internal(
             _that.id,
             _that.title,
             _that.description,
@@ -321,7 +321,7 @@ extension TaskPatterns on Task {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
+  TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(
             @Assert('id.isNotEmpty', 'ID must not be empty') String id,
             @Assert('title.isNotEmpty', 'Title must not be empty') String title,
@@ -331,12 +331,12 @@ extension TaskPatterns on Task {
             DateTime? dueAt,
             DateTime? completedAt,
             List<String> tags)?
-        $default,
-  ) {
+        internal,
+  }) {
     final _that = this;
     switch (_that) {
-      case _Task() when $default != null:
-        return $default(
+      case _Task() when internal != null:
+        return internal(
             _that.id,
             _that.title,
             _that.description,
@@ -433,7 +433,7 @@ class _Task extends Task {
 
   @override
   String toString() {
-    return 'Task(id: $id, title: $title, description: $description, createdAt: $createdAt, activeFrom: $activeFrom, dueAt: $dueAt, completedAt: $completedAt, tags: $tags)';
+    return 'Task.internal(id: $id, title: $title, description: $description, createdAt: $createdAt, activeFrom: $activeFrom, dueAt: $dueAt, completedAt: $completedAt, tags: $tags)';
   }
 }
 

@@ -1,0 +1,21 @@
+Implement complete Task Tracker app with all 8 milestones
+
+Features:
+- Clean architecture (core/domain/data/features)
+- Drift (SQLite) local persistence with reactive streams
+- Riverpod state management with code generation
+- Task lifecycle (Active/Scheduled/Completed) with due buckets
+- Multi-tag filtering with AND composition
+- Adaptive split-view layout for tablets
+- Smooth animations (completion bounce, strikethrough, transitions)
+- Comprehensive test suite (96 tests)
+- Delete confirmation dialogs
+- Selection clearing on filter changes
+
+Technical Stack:
+- Flutter 3.x with Material 3
+- Riverpod + go_router
+- Drift (SQLite) + freezed
+- path_provider for storage
+
+All imports updated from flutter_learn to task_tracker package.

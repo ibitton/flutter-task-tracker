@@ -6,7 +6,7 @@ part 'task.freezed.dart';
 abstract class Task with _$Task {
   const Task._();
 
-  const factory Task({
+  const factory Task.internal({
     @Assert('id.isNotEmpty', 'ID must not be empty') required String id,
     @Assert('title.isNotEmpty', 'Title must not be empty')
     required String title,
@@ -18,12 +18,30 @@ abstract class Task with _$Task {
     @Default([]) List<String> tags,
   }) = _Task;
 
-  bool get isCompleted => completedAt != null;
+  factory Task({
+    required String id,
+    required String title,
+    String? description,
+    required DateTime createdAt,
+    DateTime? activeFrom,
+    DateTime? dueAt,
+    DateTime? completedAt,
+    List<String> tags = const [],
+  }) {
+    assert(
+      activeFrom == null || dueAt == null || !activeFrom.isAfter(dueAt),
+      'activeFrom must be on or before dueAt',
+    );
 
-  bool get isScheduled =>
-      !isCompleted && activeFrom != null && activeFrom!.isAfter(DateTime.now());
-
-  bool get isActive =>
-      !isCompleted &&
-      (activeFrom == null || !activeFrom!.isAfter(DateTime.now()));
+    return Task.internal(
+      id: id,
+      title: title,
+      description: description,
+      createdAt: createdAt,
+      activeFrom: activeFrom,
+      dueAt: dueAt,
+      completedAt: completedAt,
+      tags: tags,
+    );
+  }
 }
