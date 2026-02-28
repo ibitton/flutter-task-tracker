@@ -139,7 +139,7 @@ void main() {
       expect(result.map((t) => t.id), ['1', '2']);
     });
 
-    test('upcoming returns active tasks with dueAt >= startOfTomorrow', () {
+    test('upcoming returns active OR scheduled tasks with dueAt >= startOfTomorrow', () {
       final tasks = [
         task(
             id: '1',
@@ -160,7 +160,7 @@ void main() {
       final filter = TaskFilter(dueBucket: DueBucket.upcoming);
       final result = applyFilter(tasks, filter, now);
 
-      expect(result.map((t) => t.id), ['2', '3']);
+      expect(result.map((t) => t.id), ['2', '3', '4']);
     });
   });
 
@@ -185,10 +185,25 @@ void main() {
         task(id: '3', title: 'C', tags: []),
       ];
 
-      final filter = TaskFilter(tag: 'urgent');
+      final filter = TaskFilter(tags: ['urgent']);
       final result = applyFilter(tasks, filter, now);
 
       expect(result.map((t) => t.id), ['2']);
+    });
+
+    test('multiple tags filter matches tasks with all tags (AND)', () {
+      final tasks = [
+        task(id: '1', title: 'A', tags: ['work']),
+        task(id: '2', title: 'B', tags: ['work', 'urgent']),
+        task(id: '3', title: 'C', tags: ['urgent']),
+        task(id: '4', title: 'D', tags: ['work', 'urgent', 'today']),
+      ];
+
+      final filter = TaskFilter(tags: ['work', 'urgent']);
+      final result = applyFilter(tasks, filter, now);
+
+      // Only tasks with BOTH 'work' AND 'urgent'
+      expect(result.map((t) => t.id), ['2', '4']);
     });
 
     test('multiple filters compose (AND)', () {
@@ -198,7 +213,7 @@ void main() {
         task(id: '3', title: 'Email report', tags: ['work', 'urgent']),
       ];
 
-      final filter = TaskFilter(searchQuery: 'buy', tag: 'urgent');
+      final filter = TaskFilter(searchQuery: 'buy', tags: ['urgent']);
       final result = applyFilter(tasks, filter, now);
 
       expect(result.map((t) => t.id), ['2']);
