@@ -649,7 +649,7 @@ class _SearchField extends ConsumerWidget {
         suffixIcon: searchQuery != null && searchQuery!.isNotEmpty
             ? IconButton(
                 icon: const Icon(Icons.clear),
-                onPressed: () => ref.read(taskFilterProvider.notifier).setSearchQuery(''),
+                onPressed: () => ref.read(taskFilterProvider.notifier).clearSearchQuery(),
               )
             : null,
         border: OutlineInputBorder(
